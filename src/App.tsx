@@ -183,7 +183,7 @@ function HomePage() {
         <div className="hero-content">
           <p className="eyebrow">CONTENT CREATION · SOCIAL MEDIA · BRAND STORYTELLING</p>
           <div className="hero-heading-row">
-            <h1>Hi, I’m <span>Khadija Chahmoud.</span><br />I make <span className="gradient-text">stories feel human.</span></h1>
+            <h1>Hi, I’m <span>Khadija Chahmoud.</span> I make <span className="gradient-text">stories feel human.</span></h1>
             <button
               className="hero-avatar-button"
               type="button"
