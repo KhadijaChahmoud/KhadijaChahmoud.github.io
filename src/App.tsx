@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import SocialFollowWidget from './components/SocialFollowWidget';
+import { SocialLinksMenu } from './components/SocialLinksMenu';
 import { ECO_STORAGE_KEYS, readEcoCookie, setEcoCookie, writeSessionPreference } from './clientStorage';
 import {
   ArrowUpRight,
@@ -43,6 +44,15 @@ const PROFILE_URL = 'https://github.com/KhadijaChahmoud';
 const REPOSITORIES_URL = 'https://github.com/KhadijaChahmoud?tab=repositories';
 const PROTECTED_USERS_URL = '/protectedUSERS_root_path_secure/';
 const SOURCE_URL = 'https://github.com/KhadijaChahmoud/KhadijaChahmoud.github.io';
+
+const KHADIJA_SOCIAL_LINKS = {
+  instagram: 'https://www.instagram.com/khadija.chahmoud/',
+  linkedin: 'https://www.linkedin.com/in/khadija-chahmoud/',
+  tiktok: 'https://www.tiktok.com/@khadija_chahmoud',
+  youtube: 'https://www.youtube.com/@Khadijachahmoud/videos',
+  hyresult: 'https://www.hyresult.com/athlete/khadija-chahmoud',
+  hytrain: 'https://hytrain.fit/athletes/Khadija%20Chahmoud',
+};
 
 function ThemeModeIcon({ className = '' }: { className?: string }) {
   return (
@@ -207,6 +217,7 @@ function HomePage() {
             <a className="primary-button logo-button hero-cta" href="https://0661619230.com/protected-users/account"><ThemeModeIcon /> 0661619230.com <ArrowUpRight size={16} /></a>
             <a className="secondary-button hero-cta" href={PROFILE_URL} target="_blank" rel="noreferrer"><Github size={16} /> GitHub profile <ArrowUpRight size={15} /></a>
             <a className="secondary-button hero-cta" href="/about.html"><Info size={16} /> About <ArrowUpRight size={15} /></a>
+            <SocialLinksMenu links={KHADIJA_SOCIAL_LINKS} />
           </div>
            <SocialFollowWidget />
           <p className="hero-caption">Real stories · genuine connection · meaningful content</p>
