@@ -54,15 +54,6 @@ const KHADIJA_SOCIAL_LINKS = {
   hytrain: 'https://hytrain.fit/athletes/Khadija%20Chahmoud',
 };
 
-const KHADIJA_SOCIAL_LINKS = {
-  instagram: 'https://www.instagram.com/khadija.chahmoud/',
-  linkedin: 'https://www.linkedin.com/in/khadija-chahmoud/',
-  tiktok: 'https://www.tiktok.com/@khadija_chahmoud',
-  youtube: 'https://www.youtube.com/@Khadijachahmoud/videos',
-  hyresult: 'https://www.hyresult.com/athlete/khadija-chahmoud',
-  hytrain: 'https://hytrain.fit/athletes/Khadija%20Chahmoud',
-};
-
 function ThemeModeIcon({ className = '' }: { className?: string }) {
   return (
     <>
