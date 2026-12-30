@@ -32,6 +32,7 @@ import PwaInstallButton from './components/PwaInstallButton';
 import LanguageShowcase from './components/LanguageShowcase';
 import TimelineVideo from './components/TimelineVideo';
 import TimelinePage from './TimelinePage';
+import TrustedFriendsPage from './TrustedFriendsPage';
 import MusicPage from './MusicPage';
 import ProtectedUsersPage from './protectedUSERS_root_path_secure/ProtectedUsersPage';
 import RedditAutomationPage from './RedditAutomationPage';
@@ -44,7 +45,6 @@ const PROFILE_URL = 'https://github.com/KhadijaChahmoud';
 const REPOSITORIES_URL = 'https://github.com/KhadijaChahmoud?tab=repositories';
 const PROTECTED_USERS_URL = '/protectedUSERS_root_path_secure/';
 const SOURCE_URL = 'https://github.com/KhadijaChahmoud/KhadijaChahmoud.github.io';
-
 const KHADIJA_SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/khadija.chahmoud/',
   linkedin: 'https://www.linkedin.com/in/khadija-chahmoud/',
@@ -179,19 +179,6 @@ function EcoRightSidebar({
 }
 
 function HomePage() {
-  const [isAvatarOpen, setIsAvatarOpen] = useState(false);
-
-  useEffect(() => {
-    if (!isAvatarOpen) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsAvatarOpen(false);
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isAvatarOpen]);
-
   return (
     <main id="main" className="page-main" tabIndex={-1}>
       <section className="hero-section">
@@ -199,18 +186,6 @@ function HomePage() {
           <p className="eyebrow">CONTENT CREATION · SOCIAL MEDIA · BRAND STORYTELLING</p>
           <div className="hero-heading-row">
             <h1>Hi, I’m <span>Khadija Chahmoud.</span> I make <span className="gradient-text">stories feel human.</span></h1>
-            <button
-              className="hero-avatar-button"
-              type="button"
-              onClick={() => setIsAvatarOpen(true)}
-              aria-label="Enlarge photo of Khadija Chahmoud"
-            >
-              <img
-                className="hero-avatar"
-                src="/assets/KHADIJACHAHMOUD.jpeg"
-                alt="Khadija Chahmoud"
-              />
-            </button>
           </div>
           <p className="hero-subtitle">A creative home for thoughtful content, social media management, and brand storytelling. Based between Dubai and Casablanca.</p>
           <div className="hero-actions standardized-actions">
@@ -226,28 +201,6 @@ function HomePage() {
       <ContributionWeekEmbed
         site="khadijachahmoud"
       />
-      {isAvatarOpen && (
-        <div
-          className="avatar-lightbox"
-          role="presentation"
-          onClick={(event) => {
-            if (event.target === event.currentTarget) setIsAvatarOpen(false);
-          }}
-        >
-          <div className="avatar-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Khadija Chahmoud photo">
-            <button
-              className="avatar-lightbox-close"
-              type="button"
-              onClick={() => setIsAvatarOpen(false)}
-              aria-label="Close enlarged photo"
-              autoFocus
-            >
-              <X size={24} />
-            </button>
-            <img src="/assets/KHADIJACHAHMOUD.jpeg" alt="Khadija Chahmoud" />
-          </div>
-        </div>
-      )}
 
       <section className="content-section intro-section" id="ecosystem">
         <div className="section-heading"><span className="eyebrow">THE APPROACH</span><h2>People first. Stories with purpose.</h2><p>Every brand has a human story behind it. I help bring that story to life with thoughtful content, a clear voice, and a consistent social presence.</p></div>
@@ -361,6 +314,7 @@ export default function App() {
     }
   });
   const isAbout = pathname.endsWith('/about.html');
+  const isTrustedFriends = pathname.endsWith('/trusted-friends.html');
   const isTimeline = pathname.endsWith('/timeline.html');
   const isMusic = pathname.endsWith('/music.html');
   const isInstagramAutomation = pathname.endsWith('/instagram-automation.html');
@@ -418,7 +372,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.title = isMusic
+    document.title = isTrustedFriends ? 'Trusted Friends & Social Sites | Ecosystem' : isMusic
       ? 'Music Library'
       : isProtectedUsers
       ? 'Protected Users | Khadija Chahmoud'
@@ -488,7 +442,7 @@ export default function App() {
         />
         <div className="main-container">
           <EcoLeftSidebar open={leftOpen} onClose={() => closeSidebar('left')} />
-          {isMusic ? <MusicPage /> : isProtectedUsers ? <ProtectedUsersPage /> : isInstagramAutomation ? <InstagramAutomationPage /> : isRedditAutomation ? <RedditAutomationPage /> : isTimeline ? <TimelinePage /> : isAbout ? <AboutPage /> : <HomePage />}
+          {isMusic ? <MusicPage /> : isProtectedUsers ? <ProtectedUsersPage /> : isInstagramAutomation ? <InstagramAutomationPage /> : isRedditAutomation ? <RedditAutomationPage /> : isTimeline ? <TimelinePage /> : isAbout ? <AboutPage /> : isTrustedFriends ? <TrustedFriendsPage /> : <HomePage />}
           <EcoRightSidebar
             open={rightOpen}
             onClose={() => closeSidebar('right')}
