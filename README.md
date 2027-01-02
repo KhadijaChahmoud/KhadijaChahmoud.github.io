@@ -24,6 +24,8 @@
 
 ---
 
+
+
 ## ✨ Welcome to my creative world
 
 I'm Khadija Chahmoud, a content creator and social media manager with a passion for storytelling, creativity, and human connection.
@@ -202,3 +204,4 @@ These are family-supported pages with parent-reviewed updates.
 
 
 
+ECOSYSTEM recommends learning all languages and starters.
